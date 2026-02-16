@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PropFlowy AI | Enterprise Real Estate Automation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap');
+        
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --bg-dark: #020617;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+
+        .heading-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        .glow-effect {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .glass {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        #chat-popup {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform: scale(0.9) translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+
+        #chat-popup.active {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.4);
+        }
+
+        .card-hover:hover {
+            border-color: rgba(59, 130, 246, 0.3);
+            background: rgba(30, 41, 59, 0.5);
+            transform: translateY(-4px);
+        }
+
+        .custom-scroll::-webkit-scrollbar { width: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <div class="glow-effect top-0 left-[-200px]"></div>
+    <div class="glow-effect top-[1500px] right-[-200px]"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-40 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20">
+                    <i class="fa-solid fa-house-laptop text-white text-base"></i>
+                </div>
+                <span class="text-2xl font-extrabold heading-font tracking-tight">PropFlowy<span class="text-blue-500">.ai</span></span>
+            </div>
+            <div class="hidden lg:flex items-center gap-10 text-sm font-semibold text-slate-400">
+                <a href="#features" class="hover:text-white transition-colors">Features</a>
+                <a href="#how-it-works" class="hover:text-white transition-colors">How it Works</a>
+                <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+                <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="hidden md:block text-sm font-bold text-slate-300 hover:text-white">Login</button>
+                <button class="btn-primary px-6 py-2.5 rounded-full text-sm font-bold text-white">Request Demo</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-48 pb-32 px-6 text-center">
+        <div class="max-w-5xl mx-auto space-y-10">
+            <div class="inline-flex items-center gap-3 bg-blue-500/10 border border-blue-500/20 px-5 py-2 rounded-full">
+                <span class="flex h-2 w-2 rounded-full bg-blue-500 animate-pulse"></span>
+                <span class="text-xs font-bold text-blue-400 uppercase tracking-widest">Empowering 500+ Agencies Globally</span>
+            </div>
+            <h1 class="text-6xl md:text-8xl font-extrabold heading-font leading-[1.1] tracking-tight text-white">
+                Turn Every Visitor Into <br>
+                <span class="bg-gradient-to-r from-blue-400 via-indigo-400 to-blue-600 bg-clip-text text-transparent">A Scalable Deal</span>
+            </h1>
+            <p class="text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                PropFlowy AI uses proprietary real estate models to qualify leads, match properties, and sync schedules directly to your CRM.
+            </p>
+            <div class="flex flex-wrap justify-center gap-6 pt-6">
+                <button class="btn-primary px-12 py-5 rounded-2xl font-bold text-lg text-white">Start Free Trial</button>
+                <button class="glass px-12 py-5 rounded-2xl font-bold text-lg hover:bg-white/5 transition-all flex items-center gap-3">
+                    <i class="fa-solid fa-play text-blue-500"></i> See it in Action
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Trusted By Section -->
+    <section class="max-w-7xl mx-auto px-6 py-10 border-y border-white/5">
+        <p class="text-center text-xs font-bold text-slate-600 uppercase tracking-[0.3em] mb-10">Trusted by Global Leaders</p>
+        <div class="flex flex-wrap justify-center md:justify-between gap-10 items-center opacity-40 grayscale hover:grayscale-0 transition-all duration-700">
+            <span class="text-2xl font-black heading-font">METRO REALTY</span>
+            <span class="text-2xl font-black heading-font">NEST FINDERS</span>
+            <span class="text-2xl font-black heading-font">ELITE ESTATES</span>
+            <span class="text-2xl font-black heading-font">URBAN NEST</span>
+            <span class="text-2xl font-black heading-font">PRIME PROPS</span>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="max-w-7xl mx-auto px-6 py-32">
+        <div class="text-center mb-20">
+            <h2 class="text-4xl font-bold heading-font mb-4">How PropFlowy Scales Your Agency</h2>
+            <p class="text-slate-500">A seamless integration that takes 15 minutes to set up.</p>
+        </div>
+        <div class="grid md:grid-cols-4 gap-12 relative">
+            <div class="space-y-6 text-center">
+                <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mx-auto shadow-xl">1</div>
+                <h3 class="font-bold text-lg">Install Snippet</h3>
+                <p class="text-sm text-slate-400 leading-relaxed text-center">Copy-paste one line of code onto your website or property portal.</p>
+            </div>
+            <div class="space-y-6 text-center">
+                <div class="w-16 h-16 bg-slate-800 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mx-auto">2</div>
+                <h3 class="font-bold text-lg">Sync Inventory</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">Connect your property database so the AI knows exactly what's for sale.</p>
+            </div>
+            <div class="space-y-6 text-center">
+                <div class="w-16 h-16 bg-slate-800 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mx-auto">3</div>
+                <h3 class="font-bold text-lg">AI Automation</h3>
+                <p class="text-sm text-slate-400 leading-relaxed text-center">AI greets visitors, asks qualifying questions, and handles 80% of FAQs.</p>
+            </div>
+            <div class="space-y-6 text-center">
+                <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mx-auto shadow-xl">4</div>
+                <h3 class="font-bold text-lg">Close Deals</h3>
+                <p class="text-sm text-slate-400 leading-relaxed text-center">You receive qualified leads directly in your inbox or CRM.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="max-w-7xl mx-auto px-6 py-24">
+        <div class="grid lg:grid-cols-2 gap-20 items-center">
+            <div>
+                <h2 class="text-4xl md:text-5xl font-bold heading-font leading-tight mb-8">Built for Modern <br> Real Estate Professionals</h2>
+                <div class="space-y-8">
+                    <div class="flex gap-6">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-language text-blue-500"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">Multilingual Support</h4>
+                            <p class="text-slate-400 text-sm">Communicate with international investors in 50+ languages natively.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-diagram-project text-indigo-500"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">CRM Integration</h4>
+                            <p class="text-slate-400 text-sm">One-click sync with Salesforce, Zillow, Hubspot, and more.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-chart-line text-purple-500"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">Conversion Analytics</h4>
+                            <p class="text-slate-400 text-sm">Detailed dashboards showing lead drop-off and conversion rates.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="glass p-4 rounded-[2.5rem] border-2 border-white/10 shadow-2xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80" alt="Dashboard" class="rounded-[2rem] opacity-80">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent"></div>
+                    <div class="absolute bottom-10 left-10 right-10 p-6 glass rounded-2xl border border-white/20">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-widest text-blue-400">Monthly Performance</span>
+                            <span class="text-green-500 text-xs">+24% ↑</span>
+                        </div>
+                        <div class="flex gap-2 items-end h-24">
+                            <div class="flex-1 bg-blue-600 rounded-t-lg" style="height: 40%"></div>
+                            <div class="flex-1 bg-blue-600 rounded-t-lg" style="height: 60%"></div>
+                            <div class="flex-1 bg-blue-600 rounded-t-lg" style="height: 30%"></div>
+                            <div class="flex-1 bg-blue-600 rounded-t-lg" style="height: 80%"></div>
+                            <div class="flex-1 bg-blue-600 rounded-t-lg" style="height: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="max-w-7xl mx-auto px-6 py-32 bg-slate-900/20 rounded-[4rem]">
+        <div class="text-center mb-20">
+            <h2 class="text-4xl font-bold heading-font mb-4">Predictable Pricing</h2>
+            <p class="text-slate-500">Choose the plan that fits your inventory volume.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="p-10 glass rounded-[2.5rem] border border-white/5 space-y-8 flex flex-col">
+                <div>
+                    <h3 class="text-xl font-bold mb-2">Starter</h3>
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-4xl font-extrabold">$49</span>
+                        <span class="text-slate-500 text-sm">/mo</span>
+                    </div>
+                </div>
+                <ul class="space-y-4 text-sm text-slate-400 flex-1">
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-blue-500"></i> 100 Conversations /mo</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-blue-500"></i> Property Matching</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-blue-500"></i> Standard Support</li>
+                </ul>
+                <button class="w-full glass py-4 rounded-2xl font-bold hover:bg-white/5 transition-all">Select Plan</button>
+            </div>
+            <div class="p-10 bg-blue-600/10 rounded-[2.5rem] border-2 border-blue-500/50 space-y-8 flex flex-col relative transform scale-105 shadow-2xl shadow-blue-500/10">
+                <div class="absolute -top-5 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full">Most Popular</div>
+                <div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Professional</h3>
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-4xl font-extrabold text-white">$149</span>
+                        <span class="text-slate-400 text-sm">/mo</span>
+                    </div>
+                </div>
+                <ul class="space-y-4 text-sm text-slate-300 flex-1 font-medium">
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-blue-400"></i> Unlimited Conversations</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-blue-400"></i> Full CRM Integration</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-blue-400"></i> Multi-language AI</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-blue-400"></i> Custom Training</li>
+                </ul>
+                <button class="w-full btn-primary py-4 rounded-2xl font-bold text-white">Start Free Trial</button>
+            </div>
+            <div class="p-10 glass rounded-[2.5rem] border border-white/5 space-y-8 flex flex-col">
+                <div>
+                    <h3 class="text-xl font-bold mb-2">Enterprise</h3>
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-3xl font-extrabold">Custom</span>
+                    </div>
+                </div>
+                <ul class="space-y-4 text-sm text-slate-400 flex-1">
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-blue-500"></i> Unlimited Agents</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-blue-500"></i> API Access</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-blue-500"></i> Dedicated Account Manager</li>
+                </ul>
+                <button class="w-full glass py-4 rounded-2xl font-bold hover:bg-white/5 transition-all">Contact Sales</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="max-w-4xl mx-auto px-6 py-32">
+        <h2 class="text-4xl font-bold heading-font text-center mb-16">Frequently Asked Questions</h2>
+        <div class="space-y-4">
+            <details class="group glass p-6 rounded-2xl border border-white/5 cursor-pointer">
+                <summary class="flex items-center justify-between font-bold list-none">
+                    How long does setup take?
+                    <i class="fa-solid fa-chevron-down group-open:rotate-180 transition-transform"></i>
+                </summary>
+                <p class="text-slate-400 text-sm mt-4 leading-relaxed">Most agencies are up and running in under 20 minutes. You just need to paste our widget script and sync your property listings.</p>
+            </details>
+            <details class="group glass p-6 rounded-2xl border border-white/5 cursor-pointer">
+                <summary class="flex items-center justify-between font-bold list-none">
+                    Does it integrate with Zillow?
+                    <i class="fa-solid fa-chevron-down group-open:rotate-180 transition-transform"></i>
+                </summary>
+                <p class="text-slate-400 text-sm mt-4 leading-relaxed">Yes! PropFlowy integrates with Zillow, Realtor.com, and most major MLS portals through our direct API connections.</p>
+            </details>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-24 bg-slate-950/80">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12 text-center md:text-left">
+            <div class="space-y-6">
+                <div class="flex items-center justify-center md:justify-start gap-2">
+                    <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-house-laptop text-white text-xs"></i>
+                    </div>
+                    <span class="text-xl font-extrabold heading-font tracking-tight">PropFlowy</span>
+                </div>
+                <p class="text-slate-500 text-sm leading-relaxed">Empowering real estate agencies with intelligent automation since 2024.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6">Product</h4>
+                <ul class="space-y-4 text-sm text-slate-500">
+                    <li><a href="#" class="hover:text-blue-500">AI Chatbot</a></li>
+                    <li><a href="#" class="hover:text-blue-500">Lead Qualification</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6">Company</h4>
+                <ul class="space-y-4 text-sm text-slate-500">
+                    <li><a href="#" class="hover:text-blue-500">About Us</a></li>
+                    <li><a href="#" class="hover:text-blue-500">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6">Stay Connected</h4>
+                <div class="flex gap-2">
+                    <input type="email" placeholder="Email" class="bg-slate-800 border-white/5 rounded-lg px-3 py-2 text-sm w-full focus:outline-none focus:border-blue-500">
+                    <button class="bg-blue-600 p-2 rounded-lg"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 mt-20 pt-8 border-t border-white/5 text-center text-slate-600 text-xs">
+            © 2026 PropFlowy AI. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Chat Components -->
+    <div class="fixed bottom-8 right-8 z-50">
+        <button id="chat-toggle" class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center text-white text-2xl shadow-2xl hover:bg-blue-500 transition-all group">
+            <i class="fa-solid fa-comment-dots group-hover:scale-110 transition-transform" id="toggle-icon"></i>
+        </button>
+    </div>
+
+    <div id="chat-popup" class="fixed bottom-28 right-8 z-50 w-[380px] sm:w-[420px] glass rounded-[2.5rem] overflow-hidden border border-white/10 flex flex-col">
+        <div class="px-6 py-5 bg-gradient-to-r from-blue-600/30 to-indigo-600/30 border-b border-white/5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="relative">
+                    <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg"><i class="fa-solid fa-headset text-white"></i></div>
+                    <div class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-green-500 border-2 border-slate-900 rounded-full"></div>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold">PropFlowy Assistant</h3>
+                    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Online Now</p>
+                </div>
+            </div>
+            <button id="close-chat" class="text-slate-400 hover:text-white transition-colors"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+
+        <div id="chat-messages" class="h-[450px] overflow-y-auto p-6 space-y-6 custom-scroll">
+            <div class="flex gap-3">
+                <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-robot text-blue-500 text-xs"></i>
+                </div>
+                <div class="bg-slate-800/80 px-4 py-3 rounded-2xl rounded-tl-none text-sm leading-relaxed text-slate-200">
+                    Maligayang pagdating sa PropFlowy AI! 🏠 Paano kita matutulungan sa iyong pangangailangan sa ari-arian ngayon?
+                </div>
+            </div>
+        </div>
+
+        <div class="p-6 bg-slate-950/50 border-t border-white/5">
+            <div class="relative flex items-center gap-2">
+                <input type="text" id="user-input" placeholder="Mag-type ng mensahe..." 
+                    class="flex-1 bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-blue-500/50 transition-all">
+                <button id="send-btn" class="w-11 h-11 bg-blue-600 rounded-xl flex items-center justify-center text-white hover:bg-blue-500 transition-all">
+                    <i class="fa-solid fa-paper-plane text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatPopup = document.getElementById('chat-popup');
+        const chatToggle = document.getElementById('chat-toggle');
+        const closeChat = document.getElementById('close-chat');
+        const toggleIcon = document.getElementById('toggle-icon');
+        const chatMessages = document.getElementById('chat-messages');
+        const userInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+
+        // Iyong Bagong API URL mula sa Ngrok
+        const API_URL = 'https://d26f-103-115-242-167.ngrok-free.app/chat';
+
+        chatToggle.addEventListener('click', () => {
+            const isActive = chatPopup.classList.toggle('active');
+            toggleIcon.className = isActive ? 'fa-solid fa-chevron-down' : 'fa-solid fa-comment-dots';
+        });
+
+        closeChat.addEventListener('click', () => {
+            chatPopup.classList.remove('active');
+            toggleIcon.className = 'fa-solid fa-comment-dots';
+        });
+
+        function appendMessage(role, content) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `flex gap-3 ${role === 'user' ? 'flex-row-reverse' : ''}`;
+            
+            const icon = role === 'user' ? 'fa-user text-indigo-400' : 'fa-robot text-blue-500';
+            const bg = role === 'user' ? 'bg-blue-600 text-white' : 'bg-slate-800/80 text-slate-200';
+            const rounded = role === 'user' ? 'rounded-tr-none' : 'rounded-tl-none';
+
+            messageDiv.innerHTML = `
+                <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid ${icon} text-[10px]"></i>
+                </div>
+                <div class="${bg} px-4 py-3 rounded-2xl ${rounded} text-sm max-w-[85%]">
+                    ${content}
+                </div>
+            `;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        async function handleSend() {
+            const query = userInput.value.trim();
+            if (!query) return;
+
+            appendMessage('user', query);
+            userInput.value = '';
+
+            const loadingId = 'loading-' + Date.now();
+            const loadingDiv = document.createElement('div');
+            loadingDiv.id = loadingId;
+            loadingDiv.className = 'flex gap-3 animate-pulse';
+            loadingDiv.innerHTML = `
+                <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-robot text-blue-500 text-[10px]"></i>
+                </div>
+                <div class="bg-slate-800/30 px-4 py-3 rounded-2xl rounded-tl-none text-[10px] text-slate-500 italic">
+                    Nag-iisip ang AI...
+                </div>
+            `;
+            chatMessages.appendChild(loadingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            try {
+                // Gamit ang iyong custom Ngrok URL
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        query: query, 
+                        session_id: "ngrok_user_session" 
+                    })
+                });
+
+                const data = await response.json();
+                loadingDiv.remove();
+
+                if (data.status === 'success' || data.response) {
+                    appendMessage('ai', data.response || "Success!");
+                } else {
+                    appendMessage('ai', "Paumanhin, may kaunting problema sa aking system.");
+                }
+            } catch (err) {
+                loadingDiv.remove();
+                console.error("Chat Error:", err);
+                appendMessage('ai', "Hindi makakonekta sa server. Pakisiguro na ang iyong Ngrok tunnel ay aktibo.");
+            }
+        }
+
+        sendBtn.addEventListener('click', handleSend);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleSend();
+        });
+    </script>
+</body>
+</html>
